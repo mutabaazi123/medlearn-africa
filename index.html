@@ -221,51 +221,13 @@ if ("serviceWorker" in navigator) {
       SUPABASE_KEY
       );
     console.log("MedLearn Africa Supabase initialized");
-    document.getElementById("registerForm").addEventListener("submit", async (event) => { event.preventDefault(); const msg = document.getElementById("accountMsg"); msg.textContent = "Registration button is working"; const {data,error} = await medlearnDB.auth.signUp({email:document.getElementById("regEmail").value.trim(),password:document.getElementById("regPassword").value,options:{data:{full_name:document.getElementById("regName").value.trim(),country:document.getElementById("regCountry").value,programme:document.getElementById("regProgram").value}}}); if(error){msg.textContent = "Registration failed: " + error.message;} else if(data.session){msg.textContent = "Account created successfully!";} else {msg.textContent = "Account created. Please check your email for a confirmation link.";} });
+    document.getElementById("registerForm").addEventListener("submit", async (event) => { event.preventDefault(); const msg = document.getElementById("accountMsg"); msg.textContent = "Registration button is working"; const {data,error} = await medlearnDB.auth.signUp({email:document.getElementById("regEmail").value.trim(),password:document.getElementById("regPassword").value,options:{
+  emailRedirectTo:"https://mutabaazi123.github.io/medlearn-africa-/",
+  data:{full_name:document.getElementById("regName").value.trim(),country:document.getElementById("regCountry").value,programme:document.getElementById("regProgram").value}}}); if(error){msg.textContent = "Registration failed: " + error.message;} else if(data.session){msg.textContent = "Account created successfully!";} else {msg.textContent = "Account created. Please check your email for a confirmation link.";} });
     
 // STUDENT SIGN IN
 document.getElementById("signInForm").addEventListener("submit", async (event) => {
   event.preventDefault();
 
   const msg = document.getElementById("signInMsg");
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPassword").value;
-
-  msg.textContent = "Signing in...";
-
-  const { data, error } = await medlearnDB.auth.signInWithPassword({
-    email: email,
-    password: password
-  });
-
-  if (error) {
-    msg.textContent = "Sign in failed: " + error.message;
-  } else {
-    msg.textContent = "Welcome back! Sign in successful.";
-  }
-});
-
-// FORGOT PASSWORD
-document.getElementById("forgotPasswordBtn").addEventListener("click", async () => {
-  const email = document.getElementById("loginEmail").value.trim();
-  const msg = document.getElementById("signInMsg");
-
-  if (!email) {
-    msg.textContent = "Please enter your email address first.";
-    return;
-  }
-
-  msg.textContent = "Sending password reset email...";
-
-  const { error } = await medlearnDB.auth.resetPasswordForEmail(email);
-
-  if (error) {
-    msg.textContent = "Password reset failed: " + error.message;
-  } else {
-    msg.textContent = "Check your email for the password reset link.";
-  }
-});
-    
-  </script>.
-</body>
-</html>
+  const email = document.getEleme
